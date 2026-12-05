@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<!--Created by Stan Pieklo and Claude AI Sonet 5.5 on 11/11/26; updated with more questions 12/5/26 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Network+ PBQ practice set</title>
+<style>
+:root{
+  --bg:#eef2f1;--surface:#fff;--ink:#16221f;--muted:#566763;--line:#c7d3d0;
+  --accent:#0b6b6b;--accent-ink:#fff;--ok:#12703a;--ok-bg:#e1f4e8;--bad:#a4281e;--bad-bg:#fbe5e2;--zone:#f4f8f7;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1716;--surface:#172220;--ink:#e4eeec;--muted:#96a8a4;--line:#2c3e3b;
+    --accent:#5fd0c9;--accent-ink:#08201e;--ok:#6fd49a;--ok-bg:#16352a;--bad:#ff9a8f;--bad-bg:#40201d;--zone:#1c2a28;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1716;--surface:#172220;--ink:#e4eeec;--muted:#96a8a4;--line:#2c3e3b;
+  --accent:#5fd0c9;--accent-ink:#08201e;--ok:#6fd49a;--ok-bg:#16352a;--bad:#ff9a8f;--bad-bg:#40201d;--zone:#1c2a28;
+  color-scheme:dark;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Iowan Old Style","Times New Roman",serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 56px}
+h1{font:700 1.6rem/1.2 "Trebuchet MS","Segoe UI",system-ui,sans-serif;margin:0 0 4px}
+h2{font:700 1.05rem/1.3 "Trebuchet MS","Segoe UI",system-ui,sans-serif;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
+.tab{flex:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);font:700 .88rem "Trebuchet MS","Segoe UI",system-ui,sans-serif;padding:8px 14px;border-radius:6px;min-height:42px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:18px}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.zone{background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:.92rem}
+.zone b{display:block;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
+td code{font-size:.82em;word-break:break-word}
+ol.req{margin:8px 0 0;padding-left:22px}
+ol.req li{margin-bottom:4px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+th{background:var(--zone);font-weight:700}
+select{width:100%;min-height:40px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:6px 8px}
+select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+td.right select{border-color:var(--ok);background:var(--ok-bg)}
+td.wrong select{border-color:var(--bad);background:var(--bad-bg)}
+.mark{display:block;font-size:.78rem;margin-top:3px;min-height:1em}
+td.right .mark{color:var(--ok)}
+td.wrong .mark{color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.btn{font:700 .95rem "Trebuchet MS","Segoe UI",system-ui,sans-serif;min-height:42px;padding:8px 18px;border-radius:6px;border:1px solid var(--accent);cursor:pointer}
+.primary{background:var(--accent);color:var(--accent-ink)}
+.secondary{background:transparent;color:var(--accent)}
+.score{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:700}
+.rev[hidden],.q[hidden]{display:none}
+.exp{margin:0;padding-left:20px}
+.exp li{margin-bottom:8px}
+.board{padding:14px 18px}
+.board .big{font:700 1.5rem/1.2 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+.board .big small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.bar{position:relative;height:12px;background:var(--line);border-radius:6px;margin:10px 0 6px}
+.fill{height:100%;background:var(--accent);border-radius:6px;transition:width .3s}
+.fill.pass{background:var(--ok)}
+.mk{position:absolute;left:80%;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font:.82rem "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+.chip{border:1px solid var(--line);background:var(--zone);border-radius:14px;padding:3px 10px}
+.chip.full{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.note{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+@media (max-width:620px){.zones{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Network+ performance-based questions</h1>
+  <p class="sub">Twelve question types. Pick a tab, answer every drop-down, then check your work.</p>
+  <div class="panel board" id="board" role="status" aria-live="polite"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="qs"></div>
+</main>
+
+<script>
+(function(){
+  var MASK=["255.255.255.0","255.255.255.192","255.255.255.224"],
+      NET=["192.168.10.0","192.168.10.1","192.168.10.64"],
+      BC=["192.168.10.63","192.168.10.64","192.168.10.255"],
+      HOSTS=["30","62","64"],
+      WS=["192.168.10.45","192.168.10.63","192.168.10.64"],
+      GW=["192.168.10.0","192.168.10.1","192.168.10.62"],
+      TOOL=["ping","tracert / traceroute","nslookup / dig","netstat","arp -a","ipconfig /release, then /renew","iperf"],
+      CAUSE=["DHCP server unreachable (APIPA)","DNS failure","Duplex mismatch","IP address conflict","Weak wireless signal","Incorrect default gateway","Switching loop"],
+      VL=["Access VLAN 10 (Sales)","Access VLAN 20 (Voice)","Access VLAN 99 (Management)","Trunk (802.1Q)","Administratively shut down"],
+      NAT=["VLAN 1 (default)","VLAN 10 (Sales)","VLAN 999 (unused)"],
+      PORT=["TCP 22","TCP 23","TCP 25","TCP/UDP 53","UDP 67","UDP 123","UDP 161","TCP 636","TCP 3389"],
+      MEDIA=["Cat 5e UTP","Cat 6a UTP","Multimode fiber","Single-mode fiber","Plenum-rated cable","Coaxial cable","Cat 3 UTP"],
+      MON=["Syslog","NetFlow / IPFIX","SNMP trap","SNMP polling","Packet capture","SIEM","Traceroute"],
+      DR=["RPO","RTO","Hot site","Warm site","Cold site","FHRP (HSRP / VRRP)","MTBF"],
+      ATK=["ARP spoofing","VLAN hopping","Rogue access point","Evil twin","MAC flooding","DDoS","DNS poisoning"],
+      OSI=["Layer 1: Physical","Layer 2: Data Link","Layer 3: Network","Layer 4: Transport","Layer 5: Session","Layer 6: Presentation","Layer 7: Application"],
+      N7=["1","2","3","4","5","6","7"];
+
+  var Q=[
+  {tab:"Subnetting",obj:"Domain 1: Networking Concepts",time:"5–8 min",
+   intro:'<p>The branch office LAN uses <code>192.168.10.0/26</code>. You are configuring a new workstation. The router interface takes the <b>first usable</b> address in the subnet. Choose the correct value for each item.</p>',
+   cols:["Item","Value"],
+   rows:[["Subnet mask for /26",[MASK,MASK[1]]],
+         ["Network address",[NET,NET[0]]],
+         ["Broadcast address",[BC,BC[0]]],
+         ["Usable host addresses",[HOSTS,HOSTS[1]]],
+         ["Valid workstation address",[WS,WS[0]]],
+         ["Default gateway (router)",[GW,GW[1]]]],
+   exp:["A /26 uses 26 network bits, so the mask is <code>255.255.255.192</code> and the block size is 64.","The first block starts at <code>192.168.10.0</code> (network) and ends at <code>.63</code> (broadcast); the next network begins at <code>.64</code>.","Host bits = 6, so 2<sup>6</sup> − 2 = <b>62</b> usable addresses (<code>.1</code> to <code>.62</code>).","<code>.45</code> is inside the usable range. <code>.63</code> is the broadcast and <code>.64</code> belongs to the next subnet.","The first usable address is <code>192.168.10.1</code>."]},
+
+  {tab:"OSI model",obj:"Domain 1: Networking Concepts",time:"4–6 min",
+   intro:'<p>Match each description to the <b>OSI layer</b> where it operates. Each layer is used once.</p>',
+   cols:["Description","OSI layer"],
+   rows:[["A switch forwards frames based on destination MAC addresses",[OSI,OSI[1]]],
+         ["A router forwards packets based on destination IP addresses",[OSI,OSI[2]]],
+         ["TCP provides reliable delivery using port numbers and sequence numbers",[OSI,OSI[3]]],
+         ["Fiber-optic cable and hubs carry raw bits as light or electrical signals",[OSI,OSI[0]]],
+         ["Establishing, maintaining and ending a dialog between two applications",[OSI,OSI[4]]],
+         ["Translating data formats, such as character encoding, compression and encryption",[OSI,OSI[5]]],
+         ["HTTP, DNS and SMTP provide network services directly to user applications",[OSI,OSI[6]]]],
+   exp:["Switches work at <b>Layer 2</b>, where the address is a MAC address and the unit of data is a frame.","Routers work at <b>Layer 3</b>, where the address is an IP address and the unit of data is a packet.","<b>Layer 4</b> carries TCP and UDP. Its unit of data is a segment (TCP) or datagram (UDP).","<b>Layer 1</b> covers cabling, connectors, hubs and signaling.","<b>Layer 5</b> manages sessions.","<b>Layer 6</b> handles data representation. In practice, TLS is often placed here or at Layer 5.","<b>Layer 7</b> is where application protocols operate. It is not the application itself.","Memory aid: <b>P</b>lease <b>D</b>o <b>N</b>ot <b>T</b>hrow <b>S</b>ausage <b>P</b>izza <b>A</b>way."]},
+
+  {tab:"Ports & protocols",obj:"Domain 1: Networking Concepts",time:"4–6 min",
+   intro:'<p>Match each service to its <b>default port</b>. Two options are distractors, and none is used twice.</p>',
+   cols:["Service","Default port"],
+   rows:[["SSH (secure remote shell)",[PORT,PORT[0]]],
+         ["DNS name resolution",[PORT,PORT[3]]],
+         ["DHCP server",[PORT,PORT[4]]],
+         ["NTP (time synchronization)",[PORT,PORT[5]]],
+         ["SNMP (device polling)",[PORT,PORT[6]]],
+         ["LDAPS (secure directory queries)",[PORT,PORT[7]]],
+         ["RDP (Windows remote desktop)",[PORT,PORT[8]]]],
+   exp:["SSH uses <b>TCP 22</b>.","DNS uses <b>port 53</b>, UDP for most queries and TCP for zone transfers and large responses.","A DHCP server listens on <b>UDP 67</b>, and clients use UDP 68.","NTP uses <b>UDP 123</b>.","SNMP polling uses <b>UDP 161</b>; traps go to UDP 162.","LDAP over TLS uses <b>TCP 636</b>. Plain LDAP is TCP 389.","RDP uses <b>TCP 3389</b>.","<b>TCP 23</b> (Telnet) and <b>TCP 25</b> (SMTP) are the distractors."]},
+
+  {tab:"VLAN config",obj:"Domain 2: Network Implementation",time:"5–8 min",
+   intro:'<p>You are configuring an access switch. VLAN 10 is Sales, VLAN 20 is Voice and VLAN 99 is Management. Set each port according to what is connected to it, following security best practice.</p>',
+   cols:["Port","Connected device","Configuration"],
+   rows:[["Gi0/1","Sales PC",[VL,VL[0]]],
+         ["Gi0/2","VoIP phone",[VL,VL[1]]],
+         ["Gi0/3","Uplink to the distribution switch, carrying all VLANs",[VL,VL[3]]],
+         ["Gi0/4","Unused wall jack",[VL,VL[4]]],
+         ["Gi0/5","Network admin workstation that manages the switches",[VL,VL[2]]],
+         ["Gi0/3 trunk","Native VLAN",[NAT,NAT[2]]]],
+   exp:["End-user ports are <b>access</b> ports in the VLAN that matches the device’s role.","Voice traffic belongs in its own VLAN so it can be prioritized with QoS.","An uplink that carries several VLANs must be an <b>802.1Q trunk</b>.","Unused ports should be shut down so no one can plug in unnoticed.","Management access is placed in a dedicated VLAN.","Changing the native VLAN from the default to an unused VLAN reduces VLAN-hopping risk."]},
+
+  {tab:"Cabling",obj:"Domain 2: Network Implementation",time:"4–6 min",
+   intro:'<p>Choose the <b>best</b> cable or media type for each situation. One option is a distractor, and none is used twice.</p>',
+   cols:["Situation","Best media"],
+   rows:[["1 Gbps desktop drop, 60 m from the closet, standard office",[MEDIA,MEDIA[0]]],
+         ["10 Gbps copper run of 90 m inside the walls",[MEDIA,MEDIA[1]]],
+         ["10 Gbps link of 250 m between two buildings, cost-conscious",[MEDIA,MEDIA[2]]],
+         ["12 km link between two campuses",[MEDIA,MEDIA[3]]],
+         ["Copper run through the air-handling space above a ceiling, subject to fire code",[MEDIA,MEDIA[4]]],
+         ["Connection from the wall outlet to the ISP’s cable-broadband modem",[MEDIA,MEDIA[5]]]],
+   exp:["Cat 5e supports 1 Gbps up to 100 m.","Cat 6a carries 10 Gbps for the full 100 m. Cat 6 manages 10 Gbps only to about 55 m.","Multimode fiber handles 10 Gbps at a few hundred meters and costs less than single-mode.","Single-mode fiber is built for tens of kilometers.","Plenum-rated cable has a jacket that limits smoke and toxic fumes in air-handling spaces.","Cable broadband modems connect with coaxial cable.","<b>Cat 3</b> is the distractor. It is voice-grade cable that tops out at 10 Mb/s."]},
+
+  {tab:"Monitoring & logging",obj:"Domain 3: Network Operations",time:"4–6 min",
+   intro:'<p>Match each monitoring need to the <b>best</b> data source or technique. One option is a distractor, and none is used twice.</p>',
+   cols:["Need","Best technique"],
+   rows:[["Collect log messages with severity levels from every switch and router in one place",[MON,MON[0]]],
+         ["See which hosts and ports consume the most bandwidth over the WAN link",[MON,MON[1]]],
+         ["Have a device alert the monitoring station immediately when a power supply fails",[MON,MON[2]]],
+         ["Query every device every few minutes for interface utilization and CPU load",[MON,MON[3]]],
+         ["Inspect individual frames to find why a protocol handshake fails",[MON,MON[4]]],
+         ["Correlate events from many devices to spot suspicious patterns",[MON,MON[5]]]],
+   exp:["<b>Syslog</b> forwards device log messages, each with a severity level, to a central server.","<b>NetFlow / IPFIX</b> records traffic flows, so you can see who is talking to whom and how much.","An <b>SNMP trap</b> is sent by the device on its own when an event occurs.","<b>SNMP polling</b> is the manager asking devices for counters on a schedule. It helps build a performance baseline.","A <b>packet capture</b> shows the actual frames, which is what protocol analysis needs.","A <b>SIEM</b> aggregates and correlates logs from many sources.","<b>Traceroute</b> is the distractor. It maps the path to a destination and doesn’t monitor devices."]},
+
+  {tab:"DR & high availability",obj:"Domain 3: Network Operations",time:"4–6 min",
+   intro:'<p>Match each description to the correct <b>disaster recovery or high availability</b> term. One option is a distractor, and none is used twice.</p>',
+   cols:["Description","Term"],
+   rows:[["The maximum amount of data loss the business accepts, measured in time",[DR,DR[0]]],
+         ["The target time within which a service must be restored after an outage",[DR,DR[1]]],
+         ["A fully equipped duplicate site with real-time data replication that can take over in minutes",[DR,DR[2]]],
+         ["A site with hardware and connectivity, but data must be restored from backups first",[DR,DR[3]]],
+         ["An empty facility with only power, space and cooling that takes weeks to bring online",[DR,DR[4]]],
+         ["Two routers share one virtual gateway address so one takes over if the other fails",[DR,DR[5]]]],
+   exp:["<b>RPO</b> (recovery point objective) sets how far back in time the restored data may be.","<b>RTO</b> (recovery time objective) sets how long recovery may take.","A <b>hot site</b> is the fastest and most expensive option.","A <b>warm site</b> sits in the middle: equipment is there, but data must be loaded.","A <b>cold site</b> is the cheapest and slowest.","<b>FHRP</b> protocols such as HSRP and VRRP give hosts a virtual default gateway that survives a router failure.","<b>MTBF</b> (mean time between failures) is the distractor. It estimates reliability and does not define any of these terms."]},
+
+  {tab:"Network attacks",obj:"Domain 4: Network Security",time:"4–6 min",
+   intro:'<p>Identify the <b>attack</b> described in each scenario. One option is a distractor, and none is used twice.</p>',
+   cols:["Scenario","Attack"],
+   rows:[["An attacker sends forged ARP replies so traffic for the gateway passes through the attacker’s laptop",[ATK,ATK[0]]],
+         ["Frames carrying two 802.1Q tags are used to reach a VLAN the attacker’s port isn’t in",[ATK,ATK[1]]],
+         ["An employee plugs an unauthorized wireless access point into a wall jack",[ATK,ATK[2]]],
+         ["A hotspot copies the café’s SSID to capture visitors’ logins",[ATK,ATK[3]]],
+         ["Thousands of random source MAC addresses fill a switch’s table so it floods frames out every port",[ATK,ATK[4]]],
+         ["Many compromised hosts send SYN packets that exhaust a web server",[ATK,ATK[5]]]],
+   exp:["<b>ARP spoofing</b> makes the attacker an on-path device. Dynamic ARP inspection helps stop it.","<b>VLAN hopping</b> by double tagging is prevented by changing the native VLAN and disabling unused trunking.","A <b>rogue access point</b> is an unauthorized AP on the wired network, even if the person who plugged it in meant no harm.","An <b>evil twin</b> imitates a legitimate network to lure clients.","<b>MAC flooding</b> overflows the CAM table. Port security limits the MAC addresses per port.","A <b>DDoS</b> attack comes from many sources at once.","<b>DNS poisoning</b> is the distractor. It corrupts name resolution and none of these scenarios involves that."]},
+
+  {tab:"Device hardening",obj:"Domain 4: Network Security",time:"5–8 min",
+   intro:'<p>You are hardening a branch office network. Choose the <b>most secure</b> sensible setting for each item.</p>',
+   cols:["Item","Setting"],
+   rows:[["Remote management of switches and routers",[["Telnet","HTTP","SSH"],"SSH"]],
+         ["Factory default credentials",[["Keep them for support access","Change them to unique, strong credentials","Share one password across devices"],"Change them to unique, strong credentials"]],
+         ["Preventing unknown devices on user-facing switch ports",[["Leave ports open","Port security with a MAC address limit","Disable spanning tree"],"Port security with a MAC address limit"]],
+         ["Enterprise Wi-Fi authentication",[["WPA2-Personal with a shared passphrase","Open network with a captive portal","WPA3-Enterprise with 802.1X"],"WPA3-Enterprise with 802.1X"]],
+         ["Central login and command authorization for network admins",[["Local accounts on each device","TACACS+","Anonymous access"],"TACACS+"]],
+         ["Unused services and ports",[["Leave them enabled","Disable them","Rename them"],"Disable them"]],
+         ["Device monitoring protocol",[["SNMPv1 with community “public”","SNMPv2c with community “private”","SNMPv3 with authentication and encryption"],"SNMPv3 with authentication and encryption"]]],
+   exp:["SSH encrypts management sessions. Telnet and HTTP send credentials in clear text.","Default credentials are publicly known and are among the first things attackers try.","Port security limits which MAC addresses can use a port.","WPA3-Enterprise with 802.1X gives each user individual credentials through a RADIUS server instead of one shared key.","TACACS+ centralizes administrator authentication and can authorize individual commands.","Every enabled service widens the attack surface, so disable what you don’t use.","SNMPv3 adds authentication and encryption. Earlier versions send community strings in clear text."]},
+
+  {tab:"Diagnose output",obj:"Domain 5: Network Troubleshooting",time:"5–8 min",
+   intro:'<p>Users have opened tickets. Read each symptom or tool output and pick the <b>most likely cause</b>. One option is a distractor.</p>',
+   cols:["Symptom or output","Most likely cause"],
+   rows:[["<code>IPv4 Address: 169.254.37.12</code>, mask <code>255.255.0.0</code>, no default gateway",[CAUSE,CAUSE[0]]],
+         ["<code>ping 8.8.8.8</code> replies, but <code>ping www.example.com</code> returns “could not find host”",[CAUSE,CAUSE[1]]],
+         ["Switch port shows rising late collisions and CRC errors; one side is 100 Mb/s half duplex, the other full duplex",[CAUSE,CAUSE[2]]],
+         ["Pop-up: “Windows has detected an IP address conflict”",[CAUSE,CAUSE[3]]],
+         ["Laptop on Wi-Fi reports −87 dBm, drops often, and negotiates 6 Mb/s",[CAUSE,CAUSE[4]]],
+         ["Host <code>192.168.5.20/24</code> with gateway <code>192.168.1.1</code> reaches local hosts but nothing beyond",[CAUSE,CAUSE[5]]]],
+   exp:["A <code>169.254.x.x</code> address is APIPA: the host asked for DHCP and got no answer.","Raw IP works but names fail, so reachability is fine and name resolution is the problem.","Late collisions and CRC errors with mismatched speed or duplex settings point to a duplex mismatch.","A conflict message means two hosts claim the same address.","A very weak signal and low data rate point to distance, obstructions or interference.","The gateway is outside the host’s own subnet, so traffic can’t be forwarded.","<b>Switching loop</b> is the distractor. It would show broadcast storms and a saturated switch, not any of these symptoms."]},
+
+  {tab:"Tool matching",obj:"Domain 5: Network Troubleshooting",time:"4–6 min",
+   intro:'<p>Match each task to the <b>best</b> command-line tool. One tool is a distractor and none is used twice.</p>',
+   cols:["Task","Best tool"],
+   rows:[["Confirm basic reachability and measure round-trip time",[TOOL,TOOL[0]]],
+         ["Find which router along the path stops forwarding packets",[TOOL,TOOL[1]]],
+         ["Check whether a hostname resolves to the expected IP address",[TOOL,TOOL[2]]],
+         ["List active connections and listening ports on a local server",[TOOL,TOOL[3]]],
+         ["Verify which MAC address is cached for the default gateway’s IP",[TOOL,TOOL[4]]],
+         ["Drop a stale DHCP lease and request a fresh one",[TOOL,TOOL[5]]]],
+   exp:["<code>ping</code> uses ICMP echo to test reachability and latency.","<code>traceroute</code> (<code>tracert</code> on Windows) shows each hop, so you can see where the path breaks.","<code>nslookup</code> or <code>dig</code> queries DNS directly.","<code>netstat</code> lists local connections and listening ports.","<code>arp -a</code> displays the IP-to-MAC cache.","<code>ipconfig /release</code> then <code>/renew</code> refreshes the DHCP lease.","<b>iperf</b> is the distractor. It measures throughput between two endpoints and answers none of these tasks."]},
+
+  {tab:"Troubleshooting order",obj:"Domain 5: Network Troubleshooting",time:"4–6 min",
+   intro:'<p>Users at a branch cannot reach the file server. The steps below are shuffled. Number them <b>1 to 7</b> to follow the CompTIA troubleshooting methodology.</p>',
+   cols:["Step","Order"],
+   rows:[["Fix the branch uplink: re-enable the port and replace the faulty patch cable",[N7,"5"]],
+         ["Record the cause, the actions taken and the outcome in the ticket",[N7,"7"]],
+         ["Theorize that the branch uplink port is down",[N7,"2"]],
+         ["Confirm users can reach the server and add alerts for link errors",[N7,"6"]],
+         ["Gather information: which users, since when, and what recently changed",[N7,"1"]],
+         ["Plan the fix, check its impact and schedule the change",[N7,"4"]],
+         ["Check the switch interface status to test the theory",[N7,"3"]]],
+   exp:["The sequence is: <b>identify the problem → establish a theory → test the theory → plan → implement → verify and prevent → document</b>.","Test the theory before changing anything, so you don’t fix the wrong thing.","Plan before you implement, because a change can affect other users.","Verifying full functionality and adding preventive measures comes before documentation, which closes the ticket."]}
+  ];
+
+  var tabs=document.getElementById("tabs"),qs=document.getElementById("qs"),state=[],confirming=false;
+
+  function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+
+  function build(q,i){
+    var wrap=el("section","q"),panel=el("div","panel"),inputs=[];
+    wrap.id="q"+i;
+    panel.appendChild(el("h2","",q.tab+" <span style='font-weight:400;color:var(--muted)'>· "+q.obj+" · "+q.time+"</span>"));
+    panel.appendChild(el("div","",q.intro));
+    var sc=el("div","scroll"),t=el("table"),th=el("thead"),hr=el("tr");
+    q.cols.forEach(function(c){hr.appendChild(el("th","",c));});th.appendChild(hr);t.appendChild(th);
+    var tb=el("tbody");
+    q.rows.forEach(function(r,ri){
+      var tr=el("tr");
+      r.forEach(function(cell,ci){
+        var td=el("td");
+        if(typeof cell==="string"){td.innerHTML=cell;}
+        else{
+          var s=document.createElement("select");
+          s.setAttribute("aria-label","Row "+(ri+1)+", "+q.cols[ci]);
+          s.appendChild(new Option("Select…",""));
+          cell[0].forEach(function(v){s.appendChild(new Option(v,v));});
+          var m=el("span","mark");td.appendChild(s);td.appendChild(m);
+          var o={sel:s,td:td,mark:m,ans:cell[1]};inputs.push(o);
+          s.addEventListener("change",function(){td.className="";m.textContent="";});
+        }
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);sc.appendChild(t);panel.appendChild(sc);
+    var act=el("div","actions"),chk=el("button","btn primary","Check answers"),rst=el("button","btn secondary","Reset"),score=el("span","score");
+    chk.type=rst.type="button";score.setAttribute("role","status");score.setAttribute("aria-live","polite");
+    act.appendChild(chk);act.appendChild(rst);act.appendChild(score);panel.appendChild(act);
+    var rev=el("div","panel rev");rev.hidden=true;
+    rev.appendChild(el("h2","","Explanation"));
+    var ul=el("ul","exp");q.exp.forEach(function(x){ul.appendChild(el("li","",x));});rev.appendChild(ul);
+    wrap.appendChild(panel);wrap.appendChild(rev);
+
+    chk.addEventListener("click",function(){
+      var right=0;
+      inputs.forEach(function(x){
+        var ok=x.sel.value===x.ans;if(ok)right++;
+        x.td.className=ok?"right":"wrong";
+        x.mark.textContent=ok?"Correct":(x.sel.value?"Incorrect":"Not answered");
+      });
+      var n=inputs.length;
+      score.textContent=right+" of "+n+" correct. "+(right===n?"Full credit.":(right>=n*2/3?"Partial credit.":"Review the explanation and try again."));
+      rev.hidden=false;
+      state[i].tab.textContent=q.tab+(right===n?" ✓":"");
+      state[i].right=right;state[i].done=true;state[i].tries++;render();
+    });
+    function clearQ(){
+      inputs.forEach(function(x){x.sel.value="";x.td.className="";x.mark.textContent="";});
+      score.textContent="";rev.hidden=true;
+    }
+    rst.addEventListener("click",function(){
+      clearQ();state[i].tab.textContent=q.tab;
+      state[i].right=0;state[i].done=false;render();
+    });
+    wrap.resetQ=clearQ;
+    return wrap;
+  }
+
+  function render(){
+    var tot=0,got=0,done=0,h="";
+    state.forEach(function(s){tot+=s.n;got+=s.right;if(s.done)done++;});
+    var pct=tot?Math.round(got/tot*100):0,all=done===state.length,pass=pct>=80;
+    var status=all?(pass?"Above the 80% practice target.":"Below the 80% practice target."):done+" of "+state.length+" questions checked.";
+    h+='<div class="big">'+got+' / '+tot+' points <small>('+pct+'%)</small></div>';
+    h+='<div class="bar"><div class="fill'+(pass&&all?' pass':'')+'" style="width:'+pct+'%"></div><div class="mk" title="80% target"></div></div>';
+    h+='<div>'+status+'</div><div class="chips">';
+    state.forEach(function(s){
+      h+='<span class="chip'+(s.done&&s.right===s.n?' full':'')+'">'+s.name+': '+(s.done?s.right+'/'+s.n:'–/'+s.n)+(s.tries?' · '+s.tries+(s.tries===1?' try':' tries'):'')+'</span>';
+    });
+    h+='</div><div class="actions">';
+    if(confirming){
+      h+='<span class="score">Reset all answers, scores and tries?</span><button type="button" class="btn primary" id="resetYes">Yes, reset</button><button type="button" class="btn secondary" id="resetNo">Cancel</button>';
+    }else{
+      h+='<button type="button" class="btn secondary" id="resetAll">Reset all</button>';
+    }
+    h+='</div><p class="note">1 point per correct drop-down. Unchecked questions count as 0. The 80% line is a practice benchmark, not CompTIA’s official scaled scoring (100–900, 720 to pass).</p>';
+    document.getElementById("board").innerHTML=h;
+    var ra=document.getElementById("resetAll"),ry=document.getElementById("resetYes"),rn=document.getElementById("resetNo");
+    if(ra)ra.addEventListener("click",function(){confirming=true;render();document.getElementById("resetYes").focus();});
+    if(rn)rn.addEventListener("click",function(){confirming=false;render();document.getElementById("resetAll").focus();});
+    if(ry)ry.addEventListener("click",resetAll);
+  }
+
+  function resetAll(){
+    state.forEach(function(s){
+      s.wrap.resetQ();s.tab.textContent=s.name;
+      s.right=0;s.done=false;s.tries=0;
+    });
+    confirming=false;show(0);render();
+    document.getElementById("resetAll").focus();
+    window.scrollTo(0,0);
+  }
+
+  function show(i){
+    state.forEach(function(s,k){
+      s.wrap.hidden=k!==i;
+      s.tab.setAttribute("aria-selected",k===i?"true":"false");
+    });
+  }
+
+  Q.forEach(function(q,i){
+    var b=el("button","tab",q.tab);b.type="button";b.setAttribute("role","tab");
+    b.addEventListener("click",function(){show(i);});
+    tabs.appendChild(b);
+    var w=build(q,i);qs.appendChild(w);
+    var cnt=0;q.rows.forEach(function(r){r.forEach(function(c){if(typeof c!=="string")cnt++;});});
+    state.push({tab:b,wrap:w,n:cnt,right:0,done:false,tries:0,name:q.tab});
+  });
+  show(0);render();
+})();
+</script>
+</body>
+</html>
